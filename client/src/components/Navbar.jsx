@@ -5,7 +5,7 @@ function Navbar() {
   return (
     <>
       <div id="toolbar">
-        <img src={homeLogo} alt="logo" class="icon" />
+        <img src={homeLogo} alt="logo" className="icon" />
         <h1>Hideout</h1>
       </div>
     </>
