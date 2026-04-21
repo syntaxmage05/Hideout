@@ -4,7 +4,7 @@ function Properties({ properties }) {
   return (
     <>
       <div className="heading">
-        {properties.map(({ title, address, about, id, amenities }) => (
+        {properties.map(({ title, address, about, id, amenities, prices }) => (
           <div key={id}>
             <h1>{title}</h1>
             <p>{address}</p>
@@ -25,6 +25,20 @@ function Properties({ properties }) {
                       <>
                         <i className={`${icon} fa fa-lg`}></i>
                         <span>{title}</span>
+                      </>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div className="prices list">
+                <div className="title">
+                  <strong>Prices</strong>
+                </div>
+                <div className="content">
+                  <div className="list-item">
+                    {prices.map(({ title, value }) => (
+                      <>
+                        {title}: <strong>{value}</strong>
                       </>
                     ))}
                   </div>
