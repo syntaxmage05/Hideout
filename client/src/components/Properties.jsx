@@ -1,4 +1,5 @@
 import React from "react";
+import Amenities from "./Amenities";
 
 function Properties({ properties }) {
   return (
@@ -16,33 +17,27 @@ function Properties({ properties }) {
             <div className="lists">
               <hr />
               <div className="amenities list">
-                <div className="title">
-                  <strong>Amenities</strong>
-                </div>
-                <div className="content">
-                  <div className="list-item">
-                    {amenities.map(({ title, icon }) => (
-                      <>
-                        <i className={`${icon} fa fa-lg`}></i>
-                        <span>{title}</span>
-                      </>
-                    ))}
-                  </div>
-                </div>
+                <Amenities
+                  title="Amenities"
+                  amenities={amenities}
+                  renderItem={({ title, icon }) => (
+                    <>
+                      <i className={`${icon} fa fa-lg`}></i>
+                      <span>{title}</span>
+                    </>
+                  )}
+                />
               </div>
               <div className="prices list">
-                <div className="title">
-                  <strong>Prices</strong>
-                </div>
-                <div className="content">
-                  <div className="list-item">
-                    {prices.map(({ title, value }) => (
-                      <>
-                        {title}: <strong>{value}</strong>
-                      </>
-                    ))}
-                  </div>
-                </div>
+                <Amenities
+                  title="Prices"
+                  amenities={prices}
+                  renderItem={({ title, value }) => (
+                    <>
+                      {title}: <strong>{value}</strong>
+                    </>
+                  )}
+                />
               </div>
             </div>
           </div>
