@@ -9,6 +9,7 @@ function Properties({ properties }) {
       <div className="heading">
         {properties.map(({ title, address, about, id, amenities, prices }) => {
           const isExpanded = expandedId === id;
+
           return (
             <div key={id}>
               <h1>{title}</h1>
