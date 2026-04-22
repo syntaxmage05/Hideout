@@ -4,8 +4,10 @@ import Properties from "./components/Properties";
 import PropertyImage from "./assets/property1.jpg";
 import "./App.css";
 import HeaderImage from "./components/HeaderImage";
+import ImageModal from "./components/ImageModal";
 
 function App() {
+  const [modalOpen, setModalOpen] = useState(false);
   const [properties] = useState([
     {
       title: "Elegant 3-Bedroom Apartment with City Views",
@@ -49,10 +51,15 @@ Whether you're relaxing at home, entertaining guests, or enjoying the surroundin
   return (
     <>
       <Navbar />
-      <HeaderImage imageUrl={PropertyImage} />
+      <HeaderImage imageUrl={PropertyImage} onOpen={() => setModalOpen(true)} />
       <div className="container">
         <Properties properties={properties} />
       </div>
+      <ImageModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        image={PropertyImage}
+      />
     </>
   );
 }
